@@ -41,6 +41,10 @@ paso() {
 
 echo "building cnc"
 cd cnc || exit 1
+
+db_create(){
+    mariadb -u root -p < db.sql
+}
 cnc_install() {
     go mod init cnc
     go get golang.org/x/crypto/ssh
@@ -51,7 +55,7 @@ cnc_install() {
 keyssh_generate(){
     ssh-keygen -t ed25519 -f host_key -N ""
 }
-
+paso "Creando base de datos" db_create
 paso "Instalando dependencias" cnc_install
 paso "Generando key-ssh" keyssh_generate
 paso "Compilando cnc" go build -o cnc *.go
