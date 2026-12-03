@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS akaridb;
+USE akaridb;
+
